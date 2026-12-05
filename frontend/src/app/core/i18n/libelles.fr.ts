@@ -61,6 +61,31 @@ export function nomClasse(classe: string): string {
   return NOMS_CLASSES[classe.trim().toLowerCase()] ?? classe;
 }
 
+/**
+ * Noms lisibles des modèles du registre.
+ *
+ * Un nom absent de la table s'affiche tel quel : un nouveau modèle apparaît
+ * donc avec son identifiant plutôt que de disparaître de l'écran.
+ */
+const NOMS_MODELES: Record<string, string> = {
+  baseline: 'Réseau de base',
+  optimized: 'Réseau optimisé',
+  densenet121: 'DenseNet121',
+  efficientnetv2b0: 'EfficientNetV2-B0',
+  resnet50v2: 'ResNet50V2',
+};
+
+/**
+ * Nom lisible d'un modèle.
+ *
+ * @param nom Identifiant du registre.
+ * @returns Le nom affiché, ou l'identifiant si le modèle est inconnu.
+ * @example nomModele('resnet50v2') // "ResNet50V2"
+ */
+export function nomModele(nom: string): string {
+  return NOMS_MODELES[nom] ?? nom;
+}
+
 export const FR = {
   app: {
     titre: 'MedVision AI',
@@ -117,6 +142,42 @@ export const FR = {
     aucunModelePret: 'Aucun modèle prêt pour cette analyse',
     confiance:
       'Les résultats affichés proviennent de modèles entraînés sur des jeux de données publics. Ils illustrent une démarche ; ils n’ont aucune valeur clinique.',
+  },
+  vote: {
+    titre: 'Une radiographie, plusieurs lectures',
+    // Les deux nombres viennent du registre : « quinze » n'est jamais écrit
+    // en dur, sinon la phrase mentirait dès qu'un modèle arrive ou part.
+    intro:
+      'Au total, {total} modèles sont prêts, répartis sur quatre types d’analyse. Une radiographie du thorax en interroge {lecteurs} ; un autre délimite les poumons. Voici leurs réponses sur une image d’exemple publique.',
+    introSansTotal:
+      'Une radiographie du thorax interroge {lecteurs} modèles, et un autre délimite les poumons. Voici leurs réponses sur une image d’exemple publique.',
+    surLaRadio: 'Radiographie d’exemple, vue par les modèles',
+    cercle: 'Lecture de chaque modèle sur la radiographie',
+    certitude: 'certitude',
+    rejouer: 'Rejouer',
+    enAttente: 'Les modèles répondent…',
+    selectionner: 'Voir le détail de ce modèle',
+    bilanDesaccord:
+      'Ils ne sont pas d’accord : c’est exactement ce que la comparaison permet de voir.',
+    verite: 'Dans le jeu de données public, cette image est étiquetée « {classe} ».',
+    garde:
+      'Pour apprendre et comparer, jamais pour diagnostiquer : ces modèles se trompent, et une lecture même très sûre d’elle n’est pas un avis médical.',
+    preCalcule:
+      'Résultat pré-calculé par l’API MedVision le {date} (modèles du registre {version}), pas un calcul en direct : la page ne lance aucune analyse.',
+    infobulle: 'Résultat pré-calculé par l’API MedVision, pas un calcul en direct',
+    detailProba: 'Probabilités',
+    curseurTitre: 'Faire glisser une couche sur l’image',
+    couche: 'Couche à superposer',
+    coucheChaleur: 'Carte de chaleur',
+    coucheZone: 'Segmentation du poumon',
+    curseur: 'Part de l’image recouverte',
+    curseurValeur: '{pct} % de l’image recouverte',
+    coucheAide:
+      'Carte de chaleur : là où le modèle de segmentation voit du poumon (plus c’est marqué, plus il est sûr). Segmentation : la zone retenue au seuil de {seuil}, soit {part} % de l’image. Le modèle n’est pas parfait : regardez si la zone colorée épouse bien les deux poumons.',
+    source:
+      'Image : « {nom} », {auteurs}, {reference} ; {donnees}. Licence {licence}.',
+    licence: 'Licence',
+    erreur: 'L’exemple n’a pas pu être chargé. Le reste de la page fonctionne normalement.',
   },
   studio: {
     titre: 'Analyser une image',

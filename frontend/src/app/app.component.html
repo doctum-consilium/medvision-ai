@@ -36,6 +36,7 @@
         class="badge etat-flux"
         [class.badge-ok]="etatFlux() === 'connecte'"
         [class.badge-off]="etatFlux() !== 'connecte'"
+        [class.etat-flux-attente]="etatFlux() === 'connexion'"
         [title]="fr.app.tempsReel"
       >
         <span class="pastille" [class.pastille-active]="etatFlux() === 'connecte'"></span>

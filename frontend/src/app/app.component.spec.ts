@@ -61,6 +61,24 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance.libelleFlux()).toBe(FR.app.connexion);
   });
 
+  it('ne montre pas la pastille tant que la première connexion est en cours', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    // Une pastille grise « connexion… » au premier rendu ressemble à un incident.
+    const pastille = (fixture.nativeElement as HTMLElement).querySelector('.etat-flux');
+    expect(pastille?.classList).toContain('etat-flux-attente');
+  });
+
+  it('montre la pastille dès que le flux est connecté ou coupé', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    for (const etat of ['connecte', 'reconnexion'] as const) {
+      sse.etatInterne.set(etat);
+      fixture.detectChanges();
+      const pastille = (fixture.nativeElement as HTMLElement).querySelector('.etat-flux');
+      expect(pastille?.classList).not.toContain('etat-flux-attente');
+    }
+  });
+
   it('annonce « reconnexion » après une coupure du flux', () => {
     const fixture = TestBed.createComponent(AppComponent);
     sse.etatInterne.set('reconnexion');
