@@ -119,10 +119,17 @@ def assembler_exemple(
 
 
 def _requete(requete: urllib.request.Request) -> bytes:
-    """Envoie une requête en réessayant si l'API est momentanément indisponible."""
+    """Envoie une requête en réessayant si l'API est momentanément indisponible.
+
+    L'adresse vient de ``--api`` (outil lancé à la main par l'opérateur) : seuls
+    ``http://`` et ``https://`` sont acceptés, ce qui écarte ``file://`` et autres schémas.
+    """
+    if not requete.full_url.startswith(("https://", "http://")):
+        raise ValueError(f"schéma d'URL refusé : {requete.full_url.split(':', 1)[0]}")
     for essai in range(1, ESSAIS_MAX + 1):
         try:
-            with urllib.request.urlopen(requete, timeout=DELAI_REQUETE_S) as reponse:
+            # Schéma vérifié ci-dessus ; l'URL est fournie par l'opérateur, pas par un utilisateur.
+            with urllib.request.urlopen(requete, timeout=DELAI_REQUETE_S) as reponse:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 return reponse.read()
         except urllib.error.HTTPError as exc:
             if exc.code not in (502, 503, 504) or essai == ESSAIS_MAX:
