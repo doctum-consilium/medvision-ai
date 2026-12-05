@@ -1,0 +1,193 @@
+/*
+ * Vote des modèles : l'image au centre, les modèles en cercle.
+ * Tous les ordres de grandeur sont relatifs à la scène (carrée), qui occupe la
+ * largeur disponible jusqu'à 520 px : la même mise en page tient donc de 400 px
+ * à l'écran large.
+ */
+
+:host { display: block; margin-top: 1.6rem; container-type: inline-size; }
+
+.vote { padding: 1.4rem 1.4rem 1.2rem; }
+
+.vote-entete { max-width: 62ch; margin-bottom: 1.1rem; }
+.vote-intro { margin: 0.3rem 0 0; line-height: 1.6; }
+
+.vote-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+/* ── Scène ───────────────────────────────────────────────────────────── */
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  /* Marge qui évite qu'un modèle du bord sorte de la carte : les nœuds sont
+     centrés sur le cercle et débordent d'une demi-largeur. */
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.centre {
+  position: absolute;
+  inset: 24% 24%;
+  display: grid;
+  place-items: center;
+}
+
+.cadre {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-forte);
+  box-shadow: var(--ombre);
+  background: #000;
+}
+
+.radio, .couche { position: absolute; inset: 0; width: 100%; height: 100%; }
+.radio { object-fit: fill; image-rendering: auto; }
+
+.couche { transition: none; }
+.couche.balayage { transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Bord mobile de la couche : un trait net que l'œil suit. */
+.bord {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent-clair);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.bord.balayage { transition: left 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ── Modèles ─────────────────────────────────────────────────────────── */
+
+.cercle { list-style: none; margin: 0; padding: 0; }
+
+.noeud {
+  position: absolute;
+  width: 27%;
+  transform: translate(-50%, -50%) scale(0.85);
+  opacity: 0;
+  visibility: hidden; /* hors de l'ordre de tabulation tant qu'il n'a pas répondu */
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.35s;
+}
+.noeud-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0s;
+}
+
+.noeud-bouton {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.45rem 0.5rem;
+  font: inherit;
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-forte);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ombre-douce);
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.noeud-bouton:hover { border-color: var(--accent); box-shadow: var(--ombre); }
+.noeud-choisi .noeud-bouton { border-color: var(--accent); background: var(--accent-soft); }
+
+.noeud-nom { font-size: 0.7rem; font-weight: 650; color: var(--ink-muted); overflow-wrap: anywhere; line-height: 1.2; }
+.noeud-classe { font-size: 0.82rem; font-weight: 700; }
+.noeud-pct { font-size: 0.74rem; font-variant-numeric: tabular-nums; color: var(--accent-strong); font-weight: 650; }
+
+.noeud-jauge {
+  display: block;
+  height: 4px;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.noeud-jauge > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+
+/* ── Résultat ────────────────────────────────────────────────────────── */
+
+.resultat { display: grid; gap: 0.8rem; align-content: start; }
+.bilan-phrase { margin: 0; line-height: 1.55; }
+.bilan-verite { margin: 0.35rem 0 0; font-size: 0.9rem; }
+
+.garde {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.garde svg { flex-shrink: 0; margin-top: 0.1rem; color: var(--warn); }
+
+.detail { padding: 0.65rem 0.9rem; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: 0.9rem; }
+.detail p { margin: 0 0 0.25rem; }
+.detail ul { margin: 0; padding-left: 1.1rem; }
+
+.petit { font-size: 0.82rem; line-height: 1.5; margin: 0; }
+.rejouer { justify-self: start; min-height: 44px; }
+
+/* ── Curseur ─────────────────────────────────────────────────────────── */
+
+.commandes {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 560px;
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.commandes-inactives { opacity: 0.55; }
+.commandes-titre { margin: 0; font-size: 1.02rem; }
+
+.couches { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.couche-choix { min-height: 44px; }
+
+.curseur-etiquette { font-weight: 600; font-size: 0.9rem; }
+.curseur { width: 100%; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
+
+.source { margin-top: 1rem; }
+.source a { text-decoration: underline; }
+
+.vote-squelette { height: 420px; margin-top: 1.6rem; border-radius: var(--radius); }
+
+/* ── Étroit : la scène passe au-dessus, le résultat dessous ──────────── */
+
+@container (max-width: 860px) {
+  .vote-corps { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .vote { padding: 1rem 0.8rem 1rem; }
+  .noeud { width: 31%; }
+  .noeud-nom { font-size: 0.62rem; }
+  .noeud-classe { font-size: 0.74rem; }
+  .noeud-pct { font-size: 0.68rem; }
+  .noeud-bouton { padding: 0.3rem 0.25rem 0.4rem; }
+  .centre { inset: 27% 27%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noeud, .noeud-visible { transform: translate(-50%, -50%); transition: none; }
+}
