@@ -101,3 +101,45 @@ export interface ComparaisonReponse {
   version: string;
   rows: LigneComparaison[];
 }
+
+/**
+ * Exemple de l'accueil : une radiographie publique lue par plusieurs modèles.
+ *
+ * Document STATIQUE (`/exemple/vote-radiographie.json`), pré-calculé par
+ * `scripts/precalculer_exemple_accueil.py` avec les vraies réponses de l'API.
+ * Le navigateur ne lance aucune inférence pour l'afficher.
+ */
+export interface ExempleVote {
+  /** Horodatage ISO du calcul. */
+  genere_le: string;
+  /** Version du registre au moment du calcul. */
+  version_registre: string;
+  source: {
+    nom: string;
+    auteurs: string;
+    reference: string;
+    donnees: string;
+    licence: string;
+    url_licence: string;
+  };
+  /** Étiquette du jeu de données pour cette image (la « vérité » publiée). */
+  etiquette_jeu: string;
+  /** Image telle que vue par les modèles (PNG base64, sans préfixe). */
+  image_png: string;
+  /** Carte de probabilités du poumon (PNG base64 en niveaux de gris). */
+  masque_png: string;
+  seuil: number;
+  /** Part de l'image retenue comme poumon au seuil. */
+  part_poumon: number;
+  modele_segmentation: string;
+  modeles: LectureModele[];
+}
+
+/** Lecture d'un modèle de classification sur l'image d'exemple. */
+export interface LectureModele {
+  nom: string;
+  classe: string;
+  /** Certitude du modèle dans sa classe, de 0 à 1. */
+  confiance: number;
+  probabilites: Record<string, number>;
+}

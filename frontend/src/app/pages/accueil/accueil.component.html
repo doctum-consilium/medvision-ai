@@ -13,6 +13,9 @@
   <p class="hero-intro">{{ fr.accueil.intro }}</p>
 </section>
 
+<!-- ── La promesse en action : une radiographie, plusieurs lectures ──── -->
+<app-vote-modeles />
+
 <!-- ── Parcours en trois temps ───────────────────────────────────────── -->
 <ol class="etapes apparait">
   @for (etape of fr.accueil.etapes; track etape.titre; let i = $index) {

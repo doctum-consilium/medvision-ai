@@ -85,6 +85,12 @@
 
 .etat-flux { font-size: 0.76rem; }
 
+/* Première ouverture : la connexion n'a pas encore eu le temps d'aboutir. Une
+   pastille grise « connexion… » y ressemble à un incident ; on réserve donc sa
+   place (rien ne bouge quand elle apparaît) mais on ne l'affiche pas. Si la
+   connexion échoue, l'état passe à « reconnexion… » et la pastille se montre. */
+.etat-flux-attente { visibility: hidden; }
+
 .bouton-theme {
   width: 40px;
   height: 40px;
@@ -208,4 +214,20 @@
 @media (max-width: 560px) {
   .entete-sous-titre { display: none; }
   .entete-bande { padding-bottom: 0.4rem; }
+
+  /* Trois onglets ne tiennent pas côte à côte sur une seule ligne à 400 px :
+     « Comparer les modèles » était coupé, et sans barre de défilement visible
+     rien n'indiquait qu'on pouvait le faire défiler. Les onglets se partagent
+     donc la largeur et passent à la ligne dans leur propre cadre. */
+  .entete-nav { overflow-x: visible; padding-inline: 0.6rem; gap: 0; }
+  .onglet {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.35rem;
+    text-align: center;
+    white-space: normal;
+    font-size: 0.86rem;
+    line-height: 1.25;
+  }
+  .onglet::after { left: 0.35rem; right: 0.35rem; }
 }

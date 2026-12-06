@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 
 import { FR, nomClasse } from '../../core/i18n/libelles.fr';
 import { RegistreStore, type CarteProbleme } from '../../core/state/registre.store';
+import { VoteModelesComponent } from './vote-modeles/vote-modeles.component';
 
 /** Famille d'illustration associée à un type d'analyse. */
 export type Illustration = 'thorax' | 'cerveau' | 'zones';
@@ -23,7 +24,7 @@ export type Illustration = 'thorax' | 'cerveau' | 'zones';
 @Component({
   selector: 'app-accueil',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, VoteModelesComponent],
   templateUrl: './accueil.component.html',
   styleUrl: './accueil.component.css',
 })
